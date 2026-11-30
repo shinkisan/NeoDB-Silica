@@ -754,7 +754,7 @@ export function CommunityList({
         reviewActions={reviewActions}
       />
       <div
-        className={`flex flex-1 flex-col min-h-[calc(100dvh-12rem)] motion-safe:will-change-transform ${tabAnimationClass}`}
+        className={`flex flex-1 flex-col min-h-[calc(100dvh-12rem)] ${tabAnimationClass}`}
         onAnimationEnd={(event) => {
           if (event.currentTarget === event.target) {
             setTabAnimationDirection(null);
@@ -1132,6 +1132,7 @@ const CommunityComment = memo(function CommunityComment({
           <img
             alt=""
             className="size-10 shrink-0 rounded-full border-2 border-white bg-[#dde3eb] object-cover"
+            decoding="async"
             loading="lazy"
             onError={() => setDidAvatarFail(true)}
             src={avatar}
@@ -1450,6 +1451,7 @@ const CommunityReview = memo(function CommunityReview({
           <img
             alt=""
             className="size-10 shrink-0 rounded-full border-2 border-white bg-[#dde3eb] object-cover"
+            decoding="async"
             loading="lazy"
             onError={() => setDidAvatarFail(true)}
             src={avatar}

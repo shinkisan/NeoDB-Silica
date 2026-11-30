@@ -807,12 +807,11 @@ select:disabled {
 
 .spoiler__text {
   line-height: inherit;
-  transition: filter 0.42s ease, color 0.42s ease, opacity 0.42s ease;
+  transition: opacity 0.36s ease;
 }
 
 .spoiler[data-hidden="true"] .spoiler__text {
-  filter: blur(3px);
-  color: rgba(0, 0, 0, 0.12);
+  opacity: 0;
   user-select: none;
 }
 
@@ -823,118 +822,26 @@ select:disabled {
   overflow: hidden;
   pointer-events: none;
   opacity: 1;
-  transition: opacity 0.48s ease, transform 0.48s ease;
+  transition: opacity 0.42s ease;
   z-index: 1;
-  background: rgba(0, 0, 0, 0.04);
+  background: rgba(0, 0, 0, 0.06);
 }
 
 .spoiler[data-hidden="false"] .spoiler__veil {
   opacity: 0;
-  transform: scale(0.98);
 }
 
-:root[data-theme="dark"] .spoiler[data-hidden="true"] .spoiler__text {
-  color: rgba(255, 255, 255, 0.18);
+.spoiler__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 :root[data-theme="dark"] .spoiler__veil {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.spoiler-tile {
-  position: absolute;
-  width: var(--s);
-  height: var(--s);
-  left: var(--x);
-  top: var(--y);
-  border-radius: 2px;
-  background: rgba(0, 0, 0, var(--a));
-  transform: translate(-50%, -50%) scale(var(--scale));
-  animation: spoiler-tile-float var(--dur) ease-in-out infinite alternate;
-  animation-delay: var(--delay);
-  filter: blur(0.2px);
-}
-
-:root[data-theme="dark"] .spoiler-tile {
-  background: rgba(255, 255, 255, var(--a));
-}
-
-.spoiler-spark {
-  position: absolute;
-  width: var(--s);
-  height: var(--s);
-  left: var(--x);
-  top: var(--y);
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.88);
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
-  transform: translate(-50%, -50%);
-  animation: spoiler-spark-drift var(--dur) linear infinite,
-    spoiler-twinkle var(--blink) ease-in-out infinite alternate;
-  animation-delay: var(--delay);
-}
-
-:root[data-theme="dark"] .spoiler-spark {
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
-}
-
-.spoiler[data-hidden="false"] .spoiler-tile,
-.spoiler[data-hidden="false"] .spoiler-spark {
-  animation: spoiler-dissolve 0.42s ease forwards;
-}
-
-@keyframes spoiler-tile-float {
-  from {
-    transform: translate(-50%, -50%) scale(var(--scale)) rotate(0deg);
-    opacity: 0.35;
-  }
-
-  to {
-    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
-      scale(calc(var(--scale) * 1.25)) rotate(12deg);
-    opacity: 0.95;
-  }
-}
-
-@keyframes spoiler-spark-drift {
-  from {
-    transform: translate(-50%, -50%) translate(0, 0);
-  }
-
-  to {
-    transform: translate(-50%, -50%) translate(var(--dx), var(--dy));
-  }
-}
-
-@keyframes spoiler-twinkle {
-  from {
-    opacity: 0.15;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes spoiler-dissolve {
-  to {
-    opacity: 0;
-    transform: translate(
-        calc(-50% + var(--dx, 0px)),
-        calc(-50% + var(--dy, 0px))
-      )
-      scale(0);
-  }
+  background: rgba(255, 255, 255, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spoiler__veil,
-  .spoiler-tile,
-  .spoiler-spark {
-    animation: none;
-  }
-
   .spoiler__text,
   .spoiler__veil {
     transition: none;
