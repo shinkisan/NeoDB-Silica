@@ -88,7 +88,7 @@ export function SearchScopeSelect({
       <button
         aria-expanded={isOpen && !isClosing}
         aria-haspopup="listbox"
-        className="relative z-[90] flex h-10 items-center gap-1.5 px-3 text-sm font-semibold text-[#333e50] transition hover:text-[#111c2c]"
+        className={`relative flex h-10 items-center gap-1.5 px-3 text-sm font-semibold text-[#333e50] transition hover:text-[#111c2c] ${isOpen ? "z-[90]" : ""}`}
         onClick={() => {
           if (isOpen) {
             closeMenu();
